@@ -1,0 +1,33 @@
+# Default inner/outer harness settings for toy experiments.
+harness_id: default
+timeout_seconds: 300
+max_retries: 3
+sandbox: true
+
+inner_prompt_version: v1
+retry_policy: simple
+context_policy: full_history
+tool_policy: fixed
+reflection_enabled: true
+
+inner_loop:
+  max_iterations: 10
+  max_consecutive_failures: 3
+  score_threshold: 0.5
+  resume: false
+  temperature: 0.2
+  max_tokens: 4096
+  timeout_seconds: 3600
+
+outer_loop:
+  max_rounds: 3
+  compare_require_passed: false
+  temperature: 0.2
+  max_tokens: 4096
+
+outer_proposal:
+  strategy: demo
+  harness_updates:
+    max_retries_increment: 1
+    inner_loop:
+      max_consecutive_failures: 4

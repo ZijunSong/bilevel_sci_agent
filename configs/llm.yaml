@@ -1,0 +1,33 @@
+# LLM client configuration for bilevel_sci_agent.
+# Provider is selected via `active`; do not hardcode vendor-specific logic in code.
+
+active: default
+
+# Default log directory for prompt/response persistence (can be overridden per run).
+log_dir: outputs/runs/default/llm
+
+profiles:
+  default:
+    provider: openai_compatible
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    model: gpt-4o-mini
+    temperature: 0.2
+    max_tokens: 4096
+    timeout_seconds: 120
+
+  vllm_local:
+    provider: openai_compatible
+    base_url: http://localhost:8000/v1
+    api_key_env: VLLM_API_KEY
+    api_key: EMPTY
+    model: meta-llama/Llama-3-8b
+    temperature: 0.2
+    max_tokens: 4096
+    timeout_seconds: 300
+
+  mock:
+    provider: mock
+    model: mock-model
+    responses:
+      - "mock response for testing"

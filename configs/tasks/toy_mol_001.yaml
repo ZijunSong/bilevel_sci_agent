@@ -1,0 +1,18 @@
+# Task definition for toy molecule optimization (mock QED).
+task_id: toy_molecule_default
+alias: toy_mol_001
+benchmark: toy_molecule
+description: Optimize mock QED-like score over a fixed SMILES candidate pool.
+
+objective: Select a candidate SMILES with the highest mock_qed score
+domain: chemistry
+
+constraints:
+  - must_select_from_candidates
+  - output_single_smiles
+  - write_metrics_json
+
+metadata:
+  score_mode: mock_qed
+  target_score: 0.65
+  pass_threshold: 0.65

@@ -1,0 +1,32 @@
+# Baseline comparison suite for toy molecule task.
+name: baselines_toy
+mode: baseline
+description: Run all baseline methods and emit comparison CSV.
+
+includes:
+  task: configs/tasks/toy_mol_001.yaml
+  harness: configs/harness/default.yaml
+  llm: configs/llm.yaml
+
+llm_profile: mock
+
+output:
+  project_root: null
+  runs_dir: outputs/runs
+  comparison_dir: outputs/comparison
+  run_id: null
+
+baseline:
+  methods:
+    - zero_shot
+    - prompt_only
+    - inner_loop
+    - bilevel_loop
+    - random_search
+    - fixed_harness_multi_run
+  random_trials: 5
+  multi_run_reps: 3
+  seed: 42
+
+runtime:
+  dry_run: false

@@ -1,0 +1,24 @@
+# Bilevel toy molecule experiment (config-driven entry point).
+name: bilevel_toy
+mode: bilevel
+description: Bilevel harness search on toy molecule benchmark with mock LLM.
+
+includes:
+  task: configs/tasks/toy_mol_001.yaml
+  harness: configs/harness/default.yaml
+  llm: configs/llm.yaml
+
+llm_profile: mock
+
+output:
+  project_root: null
+  runs_dir: outputs/runs
+  run_id: null
+  run_id_prefix: bilevel
+
+proposal:
+  inner: oracle
+  outer: demo
+
+runtime:
+  dry_run: false
